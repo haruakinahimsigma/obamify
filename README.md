@@ -1,38 +1,38 @@
-[(try it here)](https://obamify.com/)
-# obamify
-revolutionary new technology that turns any image into obama
+# Shoukoify
 
-![example](example.gif)
+A pixel-rearrangement image transformation app inspired by [Obamify](https://github.com/Spu7Nix/obamify), configured for Shouko Makinohara from *Rascal Does Not Dream*.
 
-# How to use
+Shoukoify keeps the original project's image-matching algorithm: it rearranges pixels from your source image to approximate the target image.
 
-**Use the ui at the top of the window to control the animation, choose between saved transformations, and generate new ones.** You can change the source image and target image, and choose how they are cropped to a square (tip: if both the images are faces, try making the eyes overlap). You can also change these advanced settings:
-| Setting               | Description                                                                                     |
-|-----------------------|-------------------------------------------------------------------------------------------------|
-| resolution            | How many cells the images will be divided into. Higher resolution will capture more high frequency details. |
-| proximity importance  | How much the algorithm changes the original image to make it look like the target image. Increase this if you want a more subtle transformation. |
-| algorithm             | The algorithm used to calculate the assignment of each pixel. Optimal will find the mathematically optimal solution, but is extremely slow for high resolutions. |
+## How to use
 
-# Installations
+1. Launch the app.
+2. In the generation setup, select your source image.
+3. Select **target** and upload your Shouko image.
+4. Adjust the crop so the important features line up.
+5. Choose a resolution, proximity importance, and algorithm, then generate.
 
-Install the latest version in [releases](https://github.com/Spu7Nix/obamify/releases). Unzip and run the .exe file inside!
-**Note for macOS users:**
-Run 'xattr -C <path/to/app.app>' in your terminal to remove the damaged app warning. 
-### Building from source
+The target image is selected by the user rather than bundled in this public repository.
 
-1. Install [Rust](https://www.rust-lang.org/tools/install)
-2. Run `cargo run --release` in the project folder
+## Settings
 
-#### Running the web version locally
-1. Install [Rust](https://www.rust-lang.org/tools/install)
-2. Install the required target with `rustup target add wasm32-unknown-unknown`
-3. Install Trunk with `cargo install --locked trunk`
-4. Run `trunk serve --release --open`
+| Setting | Description |
+| --- | --- |
+| Resolution | Number of image cells. Higher values preserve more detail but take longer. |
+| Proximity importance | Controls how strongly the rearrangement prioritizes matching the target. |
+| Algorithm | Genetic is faster; Optimal seeks the mathematically optimal assignment but can be much slower. |
 
-# Contributing
+## Run locally
 
-Please open an issue or a pull request if you have any suggestions or find any bugs :)
+1. Install [Rust](https://www.rust-lang.org/tools/install).
+2. For the web build, install the WebAssembly target: `rustup target add wasm32-unknown-unknown`.
+3. Install Trunk: `cargo install --locked trunk`.
+4. Run: `trunk serve --release --open`.
 
-# How it works
+For a native build, run `cargo run --release`.
 
-magic
+## Credits and license
+
+Shoukoify is based on [Obamify](https://github.com/Spu7Nix/obamify) by **Spu7Nix**. The original project's MIT license and copyright notice are retained in this repository. The core transformation algorithm is derived from that project.
+
+The Shouko target image is supplied by the user at runtime and is not bundled with this repository.
